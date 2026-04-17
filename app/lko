@@ -1,0 +1,27 @@
+app.get("/invoice/:id", (req, res) => {
+  const job = jobCards.find(j => j.id === parseInt(req.params.id));
+  if (!job) return res.status(404).send("Job not found");
+
+  // Calculate service total
+  const serviceTotal = job.servicesUsed
+    .map(sid => services.find(s => s.id === sid).price)
+    .reduce((a, b) => a + b, 0);
+
+  
+  const partsTotal = job.partsUsed
+    .map(p => {
+      const part = spareParts.find(sp => sp.id === p.partId);
+      return part.price * p.quantity;
+    })
+    .reduce((a, b) => a + b, 0);
+
+  const total = serviceTotal + partsTotal;
+
+  res.json({
+    jobId: job.id,
+    issue: job.issue,
+    services: job.servicesUsed,
+    parts: job.partsUsed,
+    total
+  });
+});
