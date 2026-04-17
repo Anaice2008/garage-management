@@ -112,7 +112,7 @@ app.get("/api/jobcards", (req, res) => {
     LEFT JOIN jobcard_service js ON j.id = js.jobcard_id
     LEFT JOIN service s ON js.service_id = s.id
     LEFT JOIN jobcardparts jp ON j.id = jp.jobcard_id
-    LEFT JOIN spareparts sp ON jp. spareParts_name = sp.name
+    LEFT JOIN spareparts sp ON jp.spareParts_name = sp.name
     GROUP BY j.id
   `;
   db.query(query, (err, rows) => {
@@ -172,8 +172,8 @@ app.post("/invoice/:jobcard_id", (req, res) => {
       const totalAmount = serviceCost + partsCost;
 
       db.query(
-        "INSERT INTO invoice (jobcard_id, serviceCost, partsCost, totalAmount, paymentStatus) VALUES (?,?,?,?,?)",
-        [jobcard_id, serviceCost, partsCost, totalAmount, "Unpaid"],
+        "INSERT INTO invoice (jobcard_id, serviceCost, partsCost, totalAmount,paymentMethod, paymentStatus) VALUES (?,?,?,?,?,?)",
+        [jobcard_id, serviceCost, partsCost, totalAmount,paymentMethod, "Unpaid"],
         (err3, result) => {
           if (err3) return res.status(500).json({ error: "Invoice creation failed" });
 

@@ -59,18 +59,11 @@ export default function Custom() {
 
   return (
     <>
-  <input
-          type="text"
-          placeholder="👩🏿‍💼Search customer..."
-          value={search}
-          onChange={(e) => setsearch(e.target.value)}
-          className="p-4 border border-gray-300 rounded-md font-bold w-60 text-sm   
-          focus:ring-2 focus:ring-blue-500 bg-white mt-[-45]  text-gray-600"
-        />
+
 
 
       <div 
-       className="flex flex-col gap-4 p-6  ml-90 bg-blue-200 w-110  text-center">
+       className="flex flex-col gap-4 p-6 bg-blue-800 ml-10 rounded-lg max-w-sm mt-40 text-center">
         <div className="flex flex-col  gap-1">
           <input
             type="text"
@@ -88,7 +81,7 @@ export default function Custom() {
             name="phonenumber"
             placeholder="Enter your phone number"
             onChange={(e)=>setform({...form,[e.target.name]:e.target.value})}
-            className="p-2 m-0.5 px-8 text-lg border border-gray-300 rounded-md
+            className="p-0.5 m-0.5 px-8 text-sm border border-gray-300 rounded-md
              focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
           />
         </div>
@@ -99,7 +92,7 @@ export default function Custom() {
             name="address"
             placeholder="Enter your address"
             onChange={(e)=>setform({...form,[e.target.name]:e.target.value})}
-            className="p-2 m-0.5 px-8 text-lg border border-gray-300 
+            className="p-0.5 m-0.5 px-8 text-sm border border-gray-300 
             rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
           />
       
@@ -110,11 +103,22 @@ export default function Custom() {
               focus:bg-blue-800 ml-45 bg-white text-gray-500 font-bold mt-4 hover:bg-blue-200" >
           Create new customer</button>
        
+  
+   
+        
+        <input
+          type="text"
+          placeholder="👩🏿‍💼Search customer..."
+          value={search}
+          onChange={(e) => setsearch(e.target.value)}
+          className="p-2 border border-gray-300 rounded-md font-bold w-40 text-sm   
+          focus:ring-2 focus:ring-blue-500 bg-white mt-[-45]  text-gray-600"
+        />
       </div>
        </div>
 
-      <div className=" ">
-        <table className=" w-full">
+      <div className="mt-[-260]  ml-140">
+        <table className="">
           <thead className=" bg-gray-500">
             <tr >
               <th className="border p-2">NAME</th>
